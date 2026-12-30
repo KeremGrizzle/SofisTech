@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürünler | SofisTech</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="ust-alan">
+        <h1><a href="index.html">SofisTech</a></h1>
+        <nav class="ust-baglantilar" aria-label="Üst menü">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="sepet.html">Sepetim</a>
+        </nav>
+    </header>
+
+    <main class="urunler">
+        <h2>Bilgisayar Parçaları</h2>
+
+        <form action="urunler.html" method="get">
+            <label for="kategori">Kategori</label>
+            <select id="kategori" name="category">
+                <option value="case">Kasalar</option>
+                <option value="cpu">İşlemciler</option>
+                <option value="video-card">Ekran Kartları</option>
+                <option value="motherboard">Anakartlar</option>
+                <option value="memory">RAM</option>
+                <option value="internal-hard-drive">Depolama</option>
+                <option value="power-supply">Güç Kaynakları</option>
+                <option value="cpu-cooler">İşlemci Soğutucuları</option>
+            </select>
+            <button type="submit">Listele</button>
+        </form>
+
+        <p id="durum-mesaji" role="status"></p>
+        <div id="urun-listesi"></div>
+    </main>
+</body>
+</html>
