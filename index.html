@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SofisTech</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="ust-alan">
+    <div class="ust-sol">
+        <h1>SofisTech</h1>
+
+        <nav class="ust-baglantilar" aria-label="Üst menü">
+            <button type="button" data-pencere="hakkimizda-pencere">Hakkımızda</button>
+            <button type="button" data-pencere="vizyonumuz-pencere">Vizyonumuz</button>
+            <a href="#iletisim">Bize Ulaşın</a>
+        </nav>
+    </div>
+
+    <div class="arama-alani">
+        <label for="parca-ara">Parça Ara</label>
+        <input id="parca-ara" type="search" placeholder="Örn. İşlemci">
+    </div>
+
+    <div class="ust-sag">
+    <a class="sepet-baglantisi" href="#sepet">
+        Sepet (<span id="sepet-sayisi">0</span>)
+    </a>
+
+    <div class="hesap-alani">
+    <button type="button" class="giris-yap">Giriş Yap</button>
+
+    <p style="font-size: small;" class="kayit-metni">
+        Hesabınız yok mu?
+        <button type="button" class="kayit-ol">Kayıt Ol</button>
+    </p>
+</div>
+</div>
+</header>
+
+    <div class="sayfa-duzeni">
+        <aside class="kategoriler">
+            <h2>Kategoriler</h2>
+            <button type="button" data-kategori="case">Kasalar</button>
+            <button type="button" data-kategori="cpu">İşlemciler</button>
+            <button type="button" data-kategori="video-card">Ekran Kartları</button>
+            <button type="button" data-kategori="motherboard">Anakartlar</button>
+            <button type="button" data-kategori="memory">RAM</button>
+            <button type="button" data-kategori="internal-hard-drive">Depolama</button>
+            <button type="button" data-kategori="power-supply">Güç Kaynakları</button>
+            <button type="button" data-kategori="cpu-cooler">İşlemci Soğutucuları</button>
+        </aside>
+
+        <aside class="filtreler">
+            <h2>Filtreler</h2>
+
+            <label for="marka-sec">Marka</label>
+            <select id="marka-sec">
+                <option value="">Tüm Markalar</option>
+            </select>
+
+            <label for="en-dusuk-fiyat">En Düşük Fiyat</label>
+            <input id="en-dusuk-fiyat" type="number" min="0">
+
+            <label for="en-yuksek-fiyat">En Yüksek Fiyat</label>
+            <input id="en-yuksek-fiyat" type="number" min="0">
+
+            <button id="filtrele" type="button">Filtrele</button>
+        </aside>
+
+        <main class="urunler">
+            <div id="urunler-ust">
+                <h2 id="kategori-baslik">Kasalar</h2>
+
+                <label for="siralama">Sırala</label>
+                <select id="siralama">
+                    <option value="">Varsayılan</option>
+                    <option value="price">Fiyat: artan</option>
+                    <option value="-price">Fiyat: azalan</option>
+                </select>
+            </div>
+
+            <p id="urun-sayisi">0 Ürün</p>
+            <p id="durum-mesaji">Ürünler burada gösterilecek.</p>
+            <div id="urun-listesi"></div>
+        </main>
+    </div>
+
+    <section id="sepet">
+        <h2>Sepetim</h2>
+        <ul id="sepet-listesi"></ul>
+        <p>Toplam: <span id="sepet-toplam">0</span></p>
+    </section>
+
+    <section class="kurumsal">
+        <h2>SofisTech'i Tanıyın</h2>
+
+        <div class="bilgi-kartlari">
+            <button type="button" class="bilgi-karti" data-pencere="hakkimizda-pencere">
+                <strong>Hakkımızda</strong>
+                <span>SofisTech’in dünyasını ve teknolojiye yaklaşımını keşfedin.</span>
+            </button>
+
+            <button type="button" class="bilgi-karti" data-pencere="vizyonumuz-pencere">
+                <strong>Vizyonumuz</strong>
+                <span>Parça seçimini herkes için anlaşılır kılmak.</span>
+            </button>
+        </div>
+    </section>
+
+    <dialog id="hakkimizda-pencere">
+        <h2>Hakkımızda</h2>
+        <p><strong>SofisTech,</strong> bilgisayar donanımına dair güçlü kararların verildiği yer. İşlemciden ekran kartına, anakarttan kasaya kadar bir sistemi oluşturan parçaları düzenli ve anlaşılır bir deneyimde bir araya getiriyoruz.
+
+Bilgisayar toplamak, her parçanın ne işe yaradığını ve sistemde nasıl bir yer tuttuğunu anlamakla başlar. SofisTech’te ürünleri keşfetmek, özelliklerini incelemek ve ihtiyaçlarınıza uygun seçenekleri belirlemek için açık bir yol bulursunuz. Teknolojiye yeni adım atanların da deneyimli kullanıcıların da kendinden emin seçimler yapabileceği bir alan kuruyoruz.</p>
+        <form method="dialog">
+            <button>Kapat</button>
+        </form>
+    </dialog>
+
+    <dialog id="vizyonumuz-pencere">
+        <h2>Vizyonumuz</h2>
+        <p>Bilgisayar parçası seçerken ihtiyaç duyulan bilgileri sade ve anlaşılır biçimde sunmayı amaçlıyoruz.</p>
+        <form method="dialog">
+            <button>Kapat</button>
+        </form>
+    </dialog>
+
+    <section id="iletisim" class="iletisim">
+        <h2>Bize Ulaşın</h2>
+        <p>Soru ve önerilerini aşağıdaki formdan iletebilirsin.</p>
+
+        <form id="iletisim-formu">
+            <label for="iletisim-ad">Adın</label>
+            <input id="iletisim-ad" name="ad" type="text" required>
+
+            <label for="iletisim-eposta">E-posta</label>
+            <input id="iletisim-eposta" name="eposta" type="email" required>
+
+            <label for="iletisim-mesaj">Mesajın</label>
+            <textarea id="iletisim-mesaj" name="mesaj" rows="5" required></textarea>
+
+            <button type="submit">Mesajı Gönder</button>
+        </form>
+
+        <p id="iletisim-durum" role="status"></p>
+    </section>
+
+    <footer>
+        <p>SofisTech Bilgisayar Parçaları</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

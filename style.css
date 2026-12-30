@@ -1,0 +1,394 @@
+*
+ 
+{
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #101217;
+    color: #f4f4f5;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.ust-alan {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    background-color: #1b1e26;
+    border-bottom: 1px solid #343844;
+}
+
+.ust-alan h1 {
+    margin: 0;
+    color: #f472b6;
+    font-size: 24px;
+}
+
+.arama-alani label {
+    display: block;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.arama-alani input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #3a3f4b;
+    border-radius: 8px;
+    background-color: #101217;
+    color: #f4f4f5;
+}
+
+.ust-sag {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.ust-baglantilar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.ust-baglantilar button,
+.ust-baglantilar a {
+    padding: 6px;
+    border: 0;
+    background: none;
+    color: #d6d9e1;
+    text-decoration: none;
+}
+
+.ust-baglantilar button:hover,
+.ust-baglantilar a:hover {
+    color: #f472b6;
+}
+
+.sepet-baglantisi {
+    padding: 10px 14px;
+    border-radius: 8px;
+    background-color: #a73570;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+    justify-self: end;
+}
+
+.hesap-alani {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid #3a3f4b;
+    border-radius: 10px;
+    background-color: #242832;
+}
+
+.giris-yap {
+    width: 100%;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 7px;
+    background-color: #f472b6;
+    color: #101217;
+    font-weight: 700;
+}
+
+.kayit-metni {
+    margin: 0;
+    color: #c4c8d2;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.kayit-ol {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #f472b6;
+    font-size: inherit;
+    font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+    .ust-alan {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .sepet-baglantisi {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .arama-alani {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: min(100%, 320px);
+        justify-self: center;
+    }
+}
+
+@media (max-width: 700px) {
+    .ust-alan {
+        grid-template-columns: 1fr;
+    }
+
+    .ust-sol {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .sepet-baglantisi {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .arama-alani {
+        grid-column: 1;
+        grid-row: 3;
+    }
+}
+
+.sayfa-duzeni {
+    display: grid;
+    grid-template-columns: 190px 220px minmax(0, 1fr);
+    gap: 18px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.kategoriler,
+.filtreler,
+.urunler,
+#sepet,
+.kurumsal,
+.iletisim {
+    padding: 20px;
+    border: 1px solid #343844;
+    border-radius: 12px;
+    background-color: #1b1e26;
+}
+
+.kategoriler h2,
+.filtreler h2,
+.urunler h2 {
+    margin-top: 0;
+}
+
+.kategoriler button {
+    display: block;
+    width: 100%;
+    margin-bottom: 6px;
+    padding: 10px;
+    border: 0;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #d6d9e1;
+    text-align: left;
+}
+
+.kategoriler button:hover {
+    background-color: #343844;
+    color: white;
+}
+
+.filtreler label,
+.iletisim label {
+    display: block;
+    margin: 16px 0 6px;
+}
+
+.filtreler input,
+.filtreler select,
+.iletisim input,
+.iletisim textarea,
+#siralama {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #3a3f4b;
+    border-radius: 8px;
+    background-color: #101217;
+    color: #f4f4f5;
+}
+
+#filtrele,
+.iletisim button,
+dialog button {
+    margin-top: 18px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    background-color: #a73570;
+    color: white;
+}
+
+#urunler-ust {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+#urunler-ust h2 {
+    margin: 0 auto 0 0;
+}
+
+#siralama {
+    width: auto;
+}
+
+#durum-mesaji,
+#urun-sayisi {
+    color: #aeb4c2;
+}
+
+#urun-listesi {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
+    min-height: 120px;
+}
+
+.urun-karti {
+    padding: 14px;
+    border: 1px solid #343844;
+    border-radius: 10px;
+    background-color: #242832;
+}
+
+.urun-karti img {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+    border-radius: 6px;
+    background-color: white;
+}
+
+#sepet,
+.kurumsal,
+.iletisim {
+    max-width: 1352px;
+    margin: 0 auto 24px;
+}
+
+#sepet-listesi {
+    padding-left: 20px;
+}
+
+.bilgi-kartlari {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.bilgi-karti {
+    padding: 24px;
+    border: 1px solid #464b59;
+    border-radius: 12px;
+    background-color: #242832;
+    color: #f4f4f5;
+    text-align: left;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.bilgi-karti:hover,
+.bilgi-karti:focus-visible {
+    transform: translateY(-6px);
+    background-color: #303541;
+    box-shadow: 0 18px 35px rgba(244, 114, 182, 0.2);
+}
+
+.bilgi-karti strong,
+.bilgi-karti span {
+    display: block;
+}
+
+.bilgi-karti strong {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.bilgi-karti span {
+    color: #b8bdc9;
+}
+
+dialog {
+    width: min(90vw, 520px);
+    padding: 28px;
+    border: 1px solid #575c69;
+    border-radius: 14px;
+    background-color: #242832;
+    color: #f4f4f5;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+}
+
+dialog form {
+    text-align: right;
+}
+
+.iletisim form {
+    max-width: 600px;
+}
+
+.iletisim textarea {
+    resize: vertical;
+}
+
+footer {
+    padding: 24px;
+    border-top: 1px solid #343844;
+    color: #aeb4c2;
+    text-align: center;
+}
+
+@media (max-width: 950px) {
+    .sayfa-duzeni {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .urunler {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 650px) {
+    .sayfa-duzeni {
+        grid-template-columns: 1fr;
+    }
+
+    .urunler {
+        grid-column: auto;
+    }
+
+    .bilgi-kartlari {
+        grid-template-columns: 1fr;
+    }
+}
