@@ -16,7 +16,8 @@ const dosyalar = {
     "/bilgisayar-topla.html": "text/html",
     "/style.css": "text/css",
     "/app.js": "text/javascript",
-    "/urunler.js": "text/javascript"
+    "/urunler.js": "text/javascript",
+    "/urun.js": "text/javascript"
 };
 
 const kategoriler = [
@@ -61,7 +62,26 @@ const sunucu = http.createServer(async (istek, yanit) => {
             return jsonGonder(yanit, 502, { mesaj: "API.SH yanıtı alınamadı." });
         }
             }
+    if (adres.pathname === "/api/urun") {
+        const id = adres.searchParams.get("id");
+        if (!id || !/^[a-zA-Z0-9]{1,32}$/.test(id)) {
+            return jsonGonder(yanit, 400, { mesaj: "Geçersiz ürün kimliği." });
+        }
 
+        const apiAdresi = new URL("https://api.api.sh/pcpartpicker/v1/product");
+        apiAdresi.searchParams.set("id", id);
+        apiAdresi.searchParams.set("fields", "id,name,images,specs,prices");
+        try {
+            const apiYaniti = await fetch(apiAdresi, {
+                headers: { "x-api-key": apiAnahtari },
+                signal: AbortSignal.timeout(30000)
+            });
+            if (!apiYaniti.ok) return jsonGonder(yanit, 502, { mesaj: `Ürün alınamadı (${apiYaniti.status}).` });
+            return jsonGonder(yanit, 200, await apiYaniti.json());
+        } catch {
+            return jsonGonder(yanit, 502, { mesaj: "Ürün detayına ulaşılamadı." });
+        }
+    }
     const yol = adres.pathname === "/" ? "/index.html" : adres.pathname;
     if (!Object.hasOwn(dosyalar, yol)) {
         return jsonGonder(yanit, 404, { mesaj: "Sayfa bulunamadı." });

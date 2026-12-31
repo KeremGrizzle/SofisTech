@@ -443,3 +443,24 @@ dialog[open] p {
     color: #ffd1e8;
     box-shadow: inset 3px 0 #f472b6;
 }
+.urun-ozellikleri {
+    margin: 12px 0 0;
+    padding: 12px 0 0 18px;
+    border-top: 1px solid #3a3f4b;
+    color: #c4c8d2;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.urun-ozellikleri li + li {
+    margin-top: 4px;
+}
+.urun-gorsel-alani {
+    min-height: 170px;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background: #303541;
+    color: #c4c8d2;
+    font-size: 14px;
+}
