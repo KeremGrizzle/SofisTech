@@ -15,11 +15,11 @@
         </nav>
     </header>
 
-    <main class="urunler">
+    <main class="urunler sayfa-cercevesi">
         <h2>Bilgisayar Parçaları</h2>
 
-        <form action="urunler.html" method="get">
-            <label for="kategori">Kategori</label>
+        <form id="katalog-formu" class="katalog-formu" action="urunler.html" method="get">
+            <label>Kategori
             <select id="kategori" name="category">
                 <option value="case">Kasalar</option>
                 <option value="cpu">İşlemciler</option>
@@ -30,11 +30,24 @@
                 <option value="power-supply">Güç Kaynakları</option>
                 <option value="cpu-cooler">İşlemci Soğutucuları</option>
             </select>
-            <button type="submit">Listele</button>
+            </label>
+            <label>Ürün adı <input type="search" name="q" maxlength="100" placeholder="Örn. RTX"></label>
+            <label>Marka <input type="search" name="marka" maxlength="60"></label>
+            <label>En az fiyat ($) <input type="number" name="min" min="0" step="0.01"></label>
+            <label>En çok fiyat ($) <input type="number" name="max" min="0" step="0.01"></label>
+            <label>Fiyata göre sırala
+                <select name="sort">
+                    <option value="">Varsayılan</option>
+                    <option value="price">Artan fiyat</option>
+                    <option value="-price">Azalan fiyat</option>
+                </select>
+            </label>
+            <button class="dugme" type="submit">Listele</button>
         </form>
 
         <p id="durum-mesaji" role="status"></p>
         <div id="urun-listesi"></div>
+        <nav id="sayfalama" class="sayfalama" aria-label="Katalog sayfaları"></nav>
     </main>
     <script src="urunler.js"></script>
 </body>

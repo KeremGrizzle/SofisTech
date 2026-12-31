@@ -1,49 +1,45 @@
 # SofisTech
 
-SofisTech, bilgisayar parçalarını kategorilerize etmek ve bir sistem için ürün seçmek amacıyla geliştirilen öğrenme aşamasında görev olarak aldığım bir e-ticaret projesidir. Proje şu anda geliştirme aşamasındadır.
+SofisTech, bilgisayar parçalarını API.SH üzerinden PCPartPicker verisiyle
+listeleyen bir e-ticaret eğitim projesidir.
 
-## Projenin amacı
+## Çalışan akışlar
 
-- Bilgisayar bileşenlerini gerçek bir API'den HTTP isteğiyle almak.
-- Gelen verileri JavaScript ile işleyip ürün kartlarını sayfada oluşturmak.
-- Kategori, arama, filtreleme ve sıralama işlemlerini kullanıcıya sunmak.
-- Sepet akışını ve görev kapsamında istenen HTTP metotlarını uygulamak.
+- Kategori, ürün adı ve fiyat sırasına göre katalog. Marka ve fiyat
+  aralığı filtreleri açık olan sonuç sayfasına uygulanır.
+- Ürün detayı, teknik özellikler ve aynı kategoriden benzer ürünler.
+- Gerçek ürün fiyatıyla sepete ekleme, adet değiştirme ve silme.
+- Bilgisayar Topla sayfasında kategori başına bir parça seçme, değiştirme
+  ve kaldırma. Parçalar aynı tarayıcıda saklanır.
+- İletişim formu, mesajı bu yerel uygulamanın kayıt dosyasına yazar.
 
-## Şu anki durum
+## Çalıştırma
 
-HTML ve CSS ile sitenin ilk arayüz iskeleti oluşturuldu. Üst menü, parça arama alanı, sekiz ürün kategorisi, filtre alanı, ürün listesi alanı, sepet, kurumsal bölümler ve iletişim formu sayfada yer alıyor. Farklı ekran genişlikleri için ilk CSS kuralları yazıldı.
+Node.js ve API.SH anahtarı gerekir. Proje klasöründe bir PowerShell terminali aç.
+İlk komut sorunca API anahtarını terminale gir.
 
-Ürünler henüz bir API'den çekilip sayfada gösterilmiyor. `app.js` dosyasında şu an yalnızca `fetch` ile yapılmış bir JSONPlaceholder denemesi bulunuyor. Kategori, arama, filtre, sıralama, sepet, kurumsal pencereler, iletişim formu ve hesap düğmelerinin JavaScript işlevleri henüz tamamlanmadı.
+```powershell
+$anahtar = Read-Host "API anahtarını gir" -AsSecureString
+$env:SOFISTECH_API_KEY = ([pscredential]::new("SofisTech", $anahtar)).GetNetworkCredential().Password
+node --watch sunucu.js
+```
 
-## Geliştirme planı
+[Ana sayfayı](http://127.0.0.1:3000/) aç. Terminal açık kaldığı sürece
+Node, sunucu kodu değiştiğinde kendini yeniden başlatır.
 
-1. Mevcut HTML/CSS yerleşimini gözden geçirip kurumsal pencereleri çalıştırmak.
-2. Ücretsiz bilgisayar parçası API'sini doğrulamak ve yanıt yapısını incelemek.
-3. `GET` isteğiyle gelen ürünleri JavaScript kullanarak HTML içine yerleştirmek.
-4. Kategori, arama, filtreleme ve sıralama işlemlerini eklemek.
-5. Sepeti işlevsel hâle getirmek.
-6. İletişim ve diğer veri yazma işlemleri için uygun servis üzerinde `POST`, `PATCH` ve `DELETE` akışlarını geliştirmek.
-7. İşlevleri ve farklı ekran genişliklerindeki görünümü test etmek.
+## HTTP akışı
 
-## Kullanılan teknolojiler
-
-- HTML: Sayfanın yapısı
-- CSS: Görünüm ve duyarlı yerleşim
-- JavaScript: Kullanıcı etkileşimleri ve API istekleri
-- Git ve GitHub: Geliştirme geçmişi ve sürüm takibi
-
-## Yerelde açma
-
-Depoyu bilgisayarınıza alın ve klasörü VS Code ile açın. `index.html` dosyasını Live Server ile çalıştırabilirsiniz. Şu aşamada ek bir paket kurulumu gerekmiyor. Ürün listesi boş görünür; gerçek API bağlantısı sonraki geliştirme adımıdır.
-
-## Dosyalar
-
-| Dosya | Görevi |
+| Metot ve adres | İşlev |
 | --- | --- |
-| `index.html` | Sayfa bölümleri ve ürünlerin ekleneceği alanlar |
-| `style.css` | Sayfanın görünümü ve ekran genişliğine göre düzeni |
-| `app.js` | Geliştirilecek etkileşim ve veri çekme kodu |
+| `GET /api/urunler?category=case` | Dış API'den kategorideki parçaları listeler |
+| `GET /api/urun?id=...` | Tek ürünün detayını alır |
+| `GET /api/sepet` | Sepeti ve toplamı okur |
+| `POST /api/sepet` | Ürünü ekler |
+| `PATCH /api/sepet` | Ürün adetini değiştirir |
+| `DELETE /api/sepet` | Ürünü çıkarır |
+| `POST /api/iletisim` | Mesajı yerelde kaydeder |
 
-## Geliştirme kayıtları
-
-Her çalışan aşama ayrı bir commit ile kaydedilecek. Commit başlığında değişikliğin kısa özeti, açıklamasında ise eklenen işlevler ve mevcut sınırlar belirtilecek. Böylece proje ilerleyişi GitHub üzerinden takip edilebilecek.
+API anahtarı sunucunun ortam değişkeninde tutulur. Yerel sepet ve iletişim
+kayıtları Git'e dahil edilmez. Sepet tek bir yerel demo sepetidir. Hesap,
+ödeme, e-posta gönderimi ve otomatik parça uyumluluğu kontrolü bu sürümün
+kapsamı dışındadır. API fiyatları ABD dolarıdır.

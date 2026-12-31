@@ -1,0 +1,6 @@
+.env
+.env.*
+node_modules/
+sepet-verisi.json
+sepet-verisi.json.tmp
+iletisim-kayitlari.jsonl

@@ -10,22 +10,25 @@
     <header class="ust-alan">
         <h1><a href="index.html">SofisTech</a></h1>
         <nav class="ust-baglantilar" aria-label="Üst menü">
-            <a href="urunler.html">Ürün listesine dön</a>
+            <a href="urunler.html" id="listeye-don">Ürün listesine dön</a>
+            <a href="bilgisayar-topla.html">Sistemim</a>
             <a href="sepet.html">Sepetim</a>
         </nav>
     </header>
 
-    <main class="urunler">
+    <main class="urunler sayfa-cercevesi">
         <section aria-labelledby="urun-adi">
             <h2 id="urun-adi">Ürün detayı</h2>
-          <div id="urun-detayi" class="urun-karti"></div>
+          <div id="urun-detayi" class="urun-detay-paneli" aria-live="polite"></div>
         </section>
 
-        <section aria-labelledby="oneri-basligi">
+        <section class="benzer-bolumu" aria-labelledby="oneri-basligi">
             <h2 id="oneri-basligi">Benzer ürünler</h2>
+            <p id="oneri-durumu" role="status"></p>
             <div id="onerilen-urunler"></div>
         </section>
     </main>
+    <script src="sistem.js"></script>
     <script src="urun.js"></script>
 </body>
 </html>
